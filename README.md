@@ -1,5 +1,7 @@
 # Market Basket Analysis
 
+[![Tests](https://github.com/shiva2204/Customer-Market-Basket-Analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/shiva2204/Customer-Market-Basket-Analysis/actions/workflows/tests.yml)
+
 Which products appear together in a transaction? This small Python example uses Apriori to explore five fictional baskets. Run it without downloading retail data.
 
 ## Run the example

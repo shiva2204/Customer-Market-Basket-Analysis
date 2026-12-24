@@ -31,6 +31,16 @@ class RuleTests(unittest.TestCase):
             self.assertTrue(result.empty)
             self.assertEqual(list(result.columns), COLUMNS)
 
+    def test_whitespace_and_duplicate_lines_do_not_inflate_support(self):
+        duplicate = pd.DataFrame({"TransactionID": [" 1 "], "Item": [" Milk "]})
+        padded = pd.concat([SAMPLE, duplicate], ignore_index=True)
+        pd.testing.assert_frame_equal(find_rules(padded), find_rules(SAMPLE))
+
+    def test_unreachable_lift_keeps_output_schema(self):
+        result = find_rules(SAMPLE, min_lift=100)
+        self.assertTrue(result.empty)
+        self.assertEqual(result.columns.tolist(), COLUMNS)
+
     def test_bad_input(self):
         for table in (SAMPLE.drop(columns="Item"), SAMPLE.assign(Item="  "),
                       SAMPLE.assign(TransactionID=None)):
